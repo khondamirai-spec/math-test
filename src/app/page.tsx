@@ -4,12 +4,81 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { initializeUserSession } from "@/lib/userSession";
 import { getUserGems } from "@/lib/gamification";
+import { ElixerProvider, useElixer } from "@/lib/ElixerContext";
 
-export default function Home() {
+// Elixer Button Component
+function ElixerButton() {
+  const {
+    isActive,
+    canActivate,
+    isLoading,
+    isActivating,
+    timeRemaining,
+    state,
+    activate,
+  } = useElixer();
+
+  const handleClick = async () => {
+    if (canActivate && !isActivating) {
+      await activate();
+    }
+  };
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="elixer-button elixer-loading">
+        <div className="elixer-icon">🧪</div>
+      </div>
+    );
+  }
+
+  // Active state - show timer
+  if (isActive) {
+    return (
+      <div className="elixer-button elixer-active">
+        <div className="elixer-timer">{timeRemaining}</div>
+      </div>
+    );
+  }
+
+  // Used today - disabled state
+  if (state?.used_today) {
+    return (
+      <div className="elixer-button elixer-used" title="Elixer already used today. Come back tomorrow!">
+        <div className="elixer-icon elixer-icon-disabled">🧪</div>
+        <div className="elixer-cooldown">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+        </div>
+      </div>
+    );
+  }
+
+  // Available - can activate
+  return (
+    <button
+      onClick={handleClick}
+      disabled={isActivating}
+      className="elixer-button elixer-available"
+      title="Activate Elixer - Earn gems from any game for 15 minutes!"
+    >
+      <div className="elixer-pulse"></div>
+      <div className="elixer-icon">🧪</div>
+      {isActivating && <div className="elixer-spinner"></div>}
+    </button>
+  );
+}
+
+// Main Home Content
+function HomeContent() {
   const [points, setPoints] = useState(0);
   const [isInitialized, setIsInitialized] = useState(false);
   const [isLoadingPoints, setIsLoadingPoints] = useState(true);
   const [debugUserId, setDebugUserId] = useState<string | null>(null);
+  const { isActive, refreshState } = useElixer();
 
   useEffect(() => {
     // Initialize user session on mount
@@ -31,6 +100,20 @@ export default function Home() {
 
     initSession();
   }, []);
+
+  // Refresh gems when elixer state changes
+  useEffect(() => {
+    const refreshGems = async () => {
+      if (debugUserId) {
+        const gems = await getUserGems(debugUserId);
+        setPoints(gems);
+      }
+    };
+
+    if (isInitialized) {
+      refreshGems();
+    }
+  }, [isActive, isInitialized, debugUserId]);
 
   return (
     <div
@@ -82,6 +165,9 @@ export default function Home() {
             </div>
           </div>
         </Link>
+
+        {/* Elixer Button */}
+        <ElixerButton />
       </header>
 
       {/* Main Content */}
@@ -244,5 +330,24 @@ export default function Home() {
 
       </main>
     </div>
+  );
+}
+
+// Main Page with Provider
+export default function Home() {
+  const [userId, setUserId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const init = async () => {
+      const id = await initializeUserSession('math');
+      setUserId(id);
+    };
+    init();
+  }, []);
+
+  return (
+    <ElixerProvider userId={userId}>
+      <HomeContent />
+    </ElixerProvider>
   );
 }

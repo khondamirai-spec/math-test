@@ -5,6 +5,7 @@ import PuzzlePage, { type PuzzleMode } from "@/components/puzzle/PuzzlePage";
 import PicturePuzzleGame from "@/components/puzzle/PicturePuzzleGame";
 import MagicTriangleGame from "@/components/puzzle/MagicTriangleGame";
 import NumberPyramidGame from "@/components/puzzle/NumberPyramidGame";
+import { ElixerGameWrapper } from "@/components/puzzle/ElixerGameWrapper";
 import { initializeUserSession } from "@/lib/userSession";
 import { getUserGameRecords } from "@/lib/gamification";
 
@@ -56,16 +57,29 @@ export default function TrainYourBrainPage() {
     fetchScores();
   }, [activeGame]);
 
+  // Wrap active games with ElixerGameWrapper for tick management
   if (activeGame === "Kunlik vazifa") {
-    return <PicturePuzzleGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <PicturePuzzleGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "Mantiqiy to'r") {
-    return <MagicTriangleGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <MagicTriangleGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "Tez fikrlash") {
-    return <NumberPyramidGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <NumberPyramidGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   return (
@@ -79,4 +93,3 @@ export default function TrainYourBrainPage() {
     />
   );
 }
-

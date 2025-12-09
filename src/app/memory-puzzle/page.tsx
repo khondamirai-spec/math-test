@@ -6,6 +6,7 @@ import MentalArithmeticGame from "@/components/puzzle/MentalArithmeticGame";
 import MathPairsGame from "@/components/puzzle/MathPairsGame";
 import MathGridGame from "@/components/puzzle/MathGridGame";
 import SquareRootGame from "@/components/puzzle/SquareRootGame";
+import { ElixerGameWrapper } from "@/components/puzzle/ElixerGameWrapper";
 import { initializeUserSession } from "@/lib/userSession";
 import { getUserGameRecords } from "@/lib/gamification";
 
@@ -65,20 +66,37 @@ export default function MemoryPuzzlePage() {
     fetchScores();
   }, [activeGame]);
 
+  // Wrap active games with ElixerGameWrapper for tick management
   if (activeGame === "Og'zaki hisob") {
-    return <MentalArithmeticGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <MentalArithmeticGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "Juftlikni top") {
-    return <MathPairsGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <MathPairsGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "Tez plitalar") {
-    return <MathGridGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <MathGridGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "Kvadrat ildiz") {
-    return <SquareRootGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <SquareRootGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   return (

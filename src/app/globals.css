@@ -508,3 +508,264 @@ body {
     font-size: 0.75rem;
   }
 }
+
+/* =====================================================
+   ELIXER SYSTEM STYLES
+   ===================================================== */
+
+/* Base Elixer Button */
+.elixer-button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+}
+
+.elixer-icon {
+  font-size: 1.5rem;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+/* Loading State */
+.elixer-loading {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.elixer-loading .elixer-icon {
+  animation: elixer-pulse 1.5s ease-in-out infinite;
+}
+
+/* Available State - Can Activate */
+.elixer-available {
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
+  border: none;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+}
+
+.elixer-available:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(139, 92, 246, 0.6);
+}
+
+.elixer-available:hover .elixer-icon {
+  transform: scale(1.1) rotate(-10deg);
+}
+
+.elixer-available:active {
+  transform: scale(0.95);
+}
+
+/* Pulse animation for available state */
+.elixer-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
+  opacity: 0;
+  animation: elixer-ring-pulse 2s ease-out infinite;
+  z-index: 0;
+}
+
+@keyframes elixer-ring-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Active State - Timer Running */
+.elixer-active {
+  width: auto;
+  min-width: 90px;
+  padding: 0 16px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #8b5cf6 100%);
+  border: none;
+  gap: 8px;
+  box-shadow: 
+    0 4px 20px rgba(16, 185, 129, 0.4),
+    0 0 40px rgba(16, 185, 129, 0.2);
+  animation: elixer-active-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes elixer-active-glow {
+  0% {
+    box-shadow: 
+      0 4px 20px rgba(16, 185, 129, 0.4),
+      0 0 40px rgba(16, 185, 129, 0.2);
+  }
+  100% {
+    box-shadow: 
+      0 4px 30px rgba(139, 92, 246, 0.5),
+      0 0 60px rgba(139, 92, 246, 0.3);
+  }
+}
+
+.elixer-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(139, 92, 246, 0.3));
+  filter: blur(8px);
+  z-index: 0;
+  animation: elixer-glow-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes elixer-glow-pulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.elixer-timer {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-mono), monospace;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  letter-spacing: 0.05em;
+}
+
+/* Used Today State - Disabled */
+.elixer-used {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--surface);
+}
+
+.elixer-icon-disabled {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.elixer-cooldown {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  background: #374151;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  border: 2px solid var(--background);
+}
+
+/* Spinner for activation */
+.elixer-spinner {
+  position: absolute;
+  inset: -3px;
+  border: 2px solid transparent;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: elixer-spin 0.8s linear infinite;
+  z-index: 3;
+}
+
+@keyframes elixer-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes elixer-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Elixer Active Banner */
+.elixer-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.elixer-banner-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(16, 185, 129, 0.1) 50%, 
+    transparent 100%
+  );
+  animation: elixer-banner-shine 3s ease-in-out infinite;
+}
+
+@keyframes elixer-banner-shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.elixer-banner-icon {
+  font-size: 1.25rem;
+  z-index: 1;
+  animation: elixer-icon-bounce 1s ease-in-out infinite;
+}
+
+@keyframes elixer-icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.elixer-banner-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #10b981;
+  z-index: 1;
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .elixer-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .elixer-icon {
+    font-size: 1.25rem;
+  }
+
+  .elixer-active {
+    min-width: 80px;
+    padding: 0 12px;
+  }
+
+  .elixer-timer {
+    font-size: 0.75rem;
+  }
+
+  .elixer-banner {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .elixer-banner-icon {
+    font-size: 1rem;
+  }
+
+  .elixer-banner-text {
+    font-size: 0.75rem;
+  }
+}

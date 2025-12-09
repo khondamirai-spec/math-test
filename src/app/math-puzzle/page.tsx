@@ -6,6 +6,7 @@ import CalculatorGame from "@/components/puzzle/CalculatorGame";
 import GuessTheSignGame from "@/components/puzzle/GuessTheSignGame";
 import CorrectAnswerGame from "@/components/puzzle/CorrectAnswerGame";
 import QuickCalculationGame from "@/components/puzzle/QuickCalculationGame";
+import { ElixerGameWrapper } from "@/components/puzzle/ElixerGameWrapper";
 import { initializeUserSession } from "@/lib/userSession";
 import { getUserGameRecords } from "@/lib/gamification";
 
@@ -65,20 +66,37 @@ export default function MathPuzzlePage() {
     fetchScores();
   }, [activeGame]);
 
+  // Wrap active games with ElixerGameWrapper for tick management
   if (activeGame === "Kalkulyator") {
-    return <CalculatorGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <CalculatorGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "Belgini top") {
-    return <GuessTheSignGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <GuessTheSignGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "To'g'ri javob") {
-    return <CorrectAnswerGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <CorrectAnswerGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   if (activeGame === "Tez hisoblash") {
-    return <QuickCalculationGame onBack={() => setActiveGame(null)} />;
+    return (
+      <ElixerGameWrapper>
+        <QuickCalculationGame onBack={() => setActiveGame(null)} />
+      </ElixerGameWrapper>
+    );
   }
 
   return (
