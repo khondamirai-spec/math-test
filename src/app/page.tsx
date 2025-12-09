@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { initializeUserSession } from "@/lib/userSession";
 import { getUserGems } from "@/lib/gamification";
 import { ElixerProvider, useElixer } from "@/lib/ElixerContext";
+import BottomNavBar from "@/components/BottomNavBar";
 
 // Elixer Button Component
 function ElixerButton() {
@@ -33,7 +34,7 @@ function ElixerButton() {
     );
   }
 
-  // Active state - show timer
+  // Active state - show timer only (no icon)
   if (isActive) {
     return (
       <div className="elixer-button elixer-active">
@@ -122,52 +123,51 @@ function HomeContent() {
     >
       {/* Header */}
       <header className="flex w-full items-center justify-between px-6 py-5">
-        {/* Trophy Badge */}
-        <Link href="/ustoz-coin" title="Transfer Gems to Ustoz Coin">
-          <div className="trophy-badge group flex items-center gap-2 rounded-full px-4 py-2 cursor-pointer transition-all active:scale-95 relative overflow-hidden ring-1 ring-white/10 hover:ring-purple-500/50">
-            {/* Shimmer effect - Only visible when loading */}
-            {isLoadingPoints && (
-              <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/5 to-transparent z-0"></div>
-            )}
-            
-            <span className="text-xl relative z-10">💎</span>
-            <span className="text-lg font-semibold text-[color:var(--foreground)] relative z-10">
-              {isLoadingPoints ? (
-                <span className="animate-pulse">...</span>
-              ) : (
-                points
-              )}
-            </span>
-            
-            {/* Vertical Divider */}
-            <div className="h-5 w-[1px] bg-white/10 mx-1 relative z-10"></div>
-
-            {/* Transfer Text - Always Visible */}
-            <div className="relative z-10 flex items-center gap-1">
-              <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">
-                Transfer
-              </span>
-              <svg 
-                xmlns="http://www.w3.org/2000/svg" 
-                width="14" 
-                height="14" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-                className="text-purple-400"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </div>
+        {/* Diamonds Badge */}
+        <Link href="/ustoz-coin" className="header-badge header-badge-diamonds flex items-center justify-center gap-2 rounded-full w-20 h-11 relative overflow-hidden" title="Ustoz Coin">
+          {/* Shimmer effect - Only visible when loading */}
+          {isLoadingPoints && (
+            <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/10 to-transparent z-0"></div>
+          )}
+          
+          {/* Diamond Icon */}
+          <div className="header-icon-wrapper">
+            <svg 
+              width="18" 
+              height="18" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+              className="header-icon"
+            >
+              <path d="M6 3h12l4 6-10 12L2 9l4-6z" />
+              <path d="M11 3 8 9l4 12 4-12-3-6" />
+              <path d="M2 9h20" />
+            </svg>
           </div>
+          
+          {/* Count */}
+          <span className="header-value text-sm font-bold text-white relative z-10">
+            {isLoadingPoints ? (
+              <span className="animate-pulse">...</span>
+            ) : (
+              points.toLocaleString()
+            )}
+          </span>
+        </Link>
+
+        {/* Leaderboard Button */}
+        <Link href="/leaderboard" className="header-badge header-badge-leaderboard flex items-center justify-center rounded-full w-20 h-11 relative overflow-hidden" title="Leaderboard">
+          <span className="text-xl">🏆</span>
         </Link>
 
         {/* Elixer Button */}
-        <ElixerButton />
+        <div className="header-badge-wrapper">
+          <ElixerButton />
+        </div>
       </header>
 
       {/* Main Content */}
@@ -323,12 +323,9 @@ function HomeContent() {
           </Link>
         </div>
 
-        {/* Debug Info */}
-        <div className="mt-8 text-xs text-[color:var(--foreground-muted)] opacity-50">
-          User ID: <span className="font-mono select-all">{debugUserId || "Loading..."}</span>
-        </div>
-
       </main>
+
+      <BottomNavBar />
     </div>
   );
 }

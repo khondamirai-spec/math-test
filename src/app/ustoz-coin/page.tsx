@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import BottomNavBar from "@/components/BottomNavBar";
 
 export default function UstozCoinPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-black text-white p-6 relative overflow-hidden">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-black text-white p-6 pb-24 relative overflow-hidden">
       {/* Background gradients */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/20 rounded-full blur-[100px] animate-pulse"></div>
@@ -53,6 +54,8 @@ export default function UstozCoinPage() {
           </p>
         </div>
       </div>
+      
+      <BottomNavBar />
     </div>
   );
 }

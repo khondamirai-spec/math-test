@@ -510,15 +510,137 @@ body {
 }
 
 /* =====================================================
+   HEADER BADGES STYLES
+   ===================================================== */
+
+/* Base Header Badge */
+.header-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+.header-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.header-badge:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.header-icon-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-icon {
+  transition: transform 0.2s ease;
+}
+
+.header-badge:hover .header-icon {
+  transform: scale(1.1);
+}
+
+.header-value {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Diamonds Badge - Math Puzzle Colors (Teal/Cyan/Blue) */
+.header-badge-diamonds {
+  background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 50%, #3b82f6 100%);
+  box-shadow: 
+    0 4px 15px rgba(20, 184, 166, 0.3),
+    0 0 30px rgba(6, 182, 212, 0.2);
+}
+
+.header-badge-diamonds:hover {
+  box-shadow: 
+    0 6px 25px rgba(20, 184, 166, 0.4),
+    0 0 40px rgba(6, 182, 212, 0.3);
+}
+
+.header-badge-diamonds .header-icon {
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Leaderboard Badge - Train Brain Colors (Purple/Pink/Red) */
+.header-badge-leaderboard {
+  background: linear-gradient(135deg, #9333ea 0%, #c026d3 50%, #e11d48 100%);
+  box-shadow: 
+    0 4px 15px rgba(147, 51, 234, 0.3),
+    0 0 30px rgba(192, 38, 211, 0.2);
+}
+
+.header-badge-leaderboard:hover {
+  box-shadow: 
+    0 6px 25px rgba(147, 51, 234, 0.4),
+    0 0 40px rgba(192, 38, 211, 0.3);
+}
+
+/* Header badge wrapper for elixer */
+.header-badge-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive adjustments for header badges */
+@media (max-width: 640px) {
+  .header-badge-diamonds,
+  .header-badge-leaderboard {
+    width: 70px;
+    height: 40px;
+  }
+
+  .header-value {
+    font-size: 0.75rem;
+  }
+
+  .header-icon-wrapper svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .elixer-button,
+  .elixer-active,
+  .elixer-available {
+    width: 70px;
+    height: 40px;
+    border-radius: 20px;
+  }
+
+  .elixer-timer {
+    font-size: 0.8rem;
+  }
+
+  .elixer-icon {
+    font-size: 1.1rem;
+  }
+}
+
+/* =====================================================
    ELIXER SYSTEM STYLES
    ===================================================== */
 
 /* Base Elixer Button */
 .elixer-button {
   position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 80px;
+  height: 44px;
+  border-radius: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -530,7 +652,7 @@ body {
 }
 
 .elixer-icon {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   z-index: 2;
   transition: transform 0.2s ease;
 }
@@ -547,6 +669,9 @@ body {
 
 /* Available State - Can Activate */
 .elixer-available {
+  width: 80px;
+  height: 44px;
+  border-radius: 22px;
   background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
   border: none;
   box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
@@ -587,31 +712,37 @@ body {
   }
 }
 
-/* Active State - Timer Running */
+/* Active State - Timer Running - Memory Puzzle Colors (Orange/Red) */
 .elixer-active {
-  width: auto;
-  min-width: 90px;
-  padding: 0 16px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #8b5cf6 100%);
+  width: 80px;
+  height: 44px;
+  padding: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #ef4444 100%);
   border: none;
-  gap: 8px;
+  gap: 0;
+  flex-direction: row;
   box-shadow: 
-    0 4px 20px rgba(16, 185, 129, 0.4),
-    0 0 40px rgba(16, 185, 129, 0.2);
+    0 4px 20px rgba(245, 158, 11, 0.4),
+    0 0 40px rgba(249, 115, 22, 0.2);
   animation: elixer-active-glow 2s ease-in-out infinite alternate;
+}
+
+.elixer-icon-active {
+  font-size: 1.25rem;
+  animation: elixer-icon-bounce 1s ease-in-out infinite;
 }
 
 @keyframes elixer-active-glow {
   0% {
     box-shadow: 
-      0 4px 20px rgba(16, 185, 129, 0.4),
-      0 0 40px rgba(16, 185, 129, 0.2);
+      0 4px 20px rgba(245, 158, 11, 0.4),
+      0 0 40px rgba(249, 115, 22, 0.2);
   }
   100% {
     box-shadow: 
-      0 4px 30px rgba(139, 92, 246, 0.5),
-      0 0 60px rgba(139, 92, 246, 0.3);
+      0 4px 30px rgba(239, 68, 68, 0.5),
+      0 0 60px rgba(249, 115, 22, 0.3);
   }
 }
 
@@ -619,7 +750,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 24px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(139, 92, 246, 0.3));
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(239, 68, 68, 0.3));
   filter: blur(8px);
   z-index: 0;
   animation: elixer-glow-pulse 1.5s ease-in-out infinite alternate;
@@ -632,10 +763,10 @@ body {
 
 .elixer-timer {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 800;
   font-family: var(--font-mono), monospace;
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   z-index: 2;
   letter-spacing: 0.05em;
 }
@@ -695,8 +826,8 @@ body {
   justify-content: center;
   gap: 10px;
   padding: 12px 20px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(239, 68, 68, 0.15) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
   border-radius: 16px;
   overflow: hidden;
 }
@@ -706,7 +837,7 @@ body {
   inset: 0;
   background: linear-gradient(90deg, 
     transparent 0%, 
-    rgba(16, 185, 129, 0.1) 50%, 
+    rgba(245, 158, 11, 0.1) 50%, 
     transparent 100%
   );
   animation: elixer-banner-shine 3s ease-in-out infinite;
@@ -731,31 +862,13 @@ body {
 .elixer-banner-text {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #10b981;
+  color: #f59e0b;
   z-index: 1;
-  text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
 }
 
-/* Responsive adjustments */
+/* Responsive adjustments for elixer banner */
 @media (max-width: 640px) {
-  .elixer-button {
-    width: 44px;
-    height: 44px;
-  }
-
-  .elixer-icon {
-    font-size: 1.25rem;
-  }
-
-  .elixer-active {
-    min-width: 80px;
-    padding: 0 12px;
-  }
-
-  .elixer-timer {
-    font-size: 0.75rem;
-  }
-
   .elixer-banner {
     padding: 10px 16px;
     gap: 8px;
